@@ -1,0 +1,452 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1b2129;
+    color: white;
+    font-family: system-ui, sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* الخلفية */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-color: #1b2129;
+    background-image: repeating-linear-gradient(45deg, rgba(231, 177, 68, 0.1) 0px, rgba(231, 177, 68, 0.1) 2px, rgba(45, 89, 156, 0.1) 2px, transparent 40px), repeating-linear-gradient(-45deg, rgba(231, 177, 68, 0.1) 0px, rgba(231, 177, 68, 0.1) 2px, rgba(45, 89, 156, 0.1) 2px, transparent 40px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* رفع المحتوى فوق الخلفية */
+
+header,
+.hero,
+.magazine,
+.black-footer {
+    position: relative;
+    z-index: 5;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Roboto', sans-serif;
+}
+
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 40px;
+    padding: 15px 40px;
+    border: 2px solid #e7b144;
+    border-radius: 12px;
+    background: #1b2129;
+}
+
+header img {
+    height: 50px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+}
+
+.main-nav a,
+.nav-dropdown span {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-dropdown input[type="checkbox"] {
+    display: none;
+    /* checkbox الخاص بالقائمة مخفي */
+}
+
+.dropdown-label {
+    color: white;
+    cursor: pointer;
+    margin-left: 10px;
+    display: inline-block;
+    padding: 10px 15px;
+}
+
+
+/* تكبير الصندوق نفسه للقائمة لتظهر واضحة للمستخدم */
+
+.dropdown-menu {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: #1b2129;
+    border: 2px solid #e7b144;
+    border-radius: 8px;
+    display: none;
+    flex-direction: column;
+    min-width: 125px;
+    /* أكبر عرض للقائمة */
+    padding: 5px;
+    /* مساحة داخلية أكبر */
+    z-index: 10;
+}
+
+
+/* عرض القائمة عند الضغط على Services */
+
+#services-toggle:checked+.dropdown-label+.dropdown-menu {
+    display: flex;
+}
+
+
+/* تصميم كل عنصر في القائمة مع checkbox */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    /* أكبر شويه من قبل */
+    cursor: pointer;
+}
+
+
+/* الدائرة الصغيرة الحجم متوسط */
+
+.menu-check {
+    width: 10px;
+    /* حجم صغير متوسط */
+    height: 10px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin-right: 8px;
+    accent-color: white;
+}
+
+
+/* الرابط */
+
+.menu-item a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    /* حجم مناسب */
+    flex: 1;
+}
+
+.menu-item a:hover {
+    color: #e7b144;
+}
+
+
+/* تصميم كل عنصر في القائمة مع checkbox */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    /* padding متوسط */
+    cursor: pointer;
+}
+
+
+/* الدائرة الصغيرة الحجم متوسط */
+
+.menu-check {
+    width: 10px;
+    /* حجم صغير متوسط */
+    height: 10px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin-right: 8px;
+    accent-color: white;
+}
+
+
+/* الرابط */
+
+.menu-item a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    /* حجم مناسب */
+    flex: 1;
+}
+
+.menu-item a:hover {
+    color: #e7b144;
+}
+
+
+/* تصميم كل عنصر في القائمة مع checkbox */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    /* أصغر padding */
+    cursor: pointer;
+}
+
+
+/* الدائرة الصغيرة الحجم متوسط */
+
+.menu-check {
+    width: 10px;
+    /* حجم صغير متوسط */
+    height: 10px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin-right: 8px;
+    accent-color: white;
+}
+
+
+/* الرابط */
+
+.menu-item a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    /* أصغر شوية */
+    flex: 1;
+}
+
+.menu-item a:hover {
+    color: #e7b144;
+}
+
+
+/* تصميم كل عنصر في القائمة مع checkbox */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+
+/* الدائرة الصغيرة */
+
+.menu-check {
+    width: 12px;
+    height: 12px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin-right: 10px;
+    accent-color: white;
+}
+
+
+/* الرابط */
+
+.menu-item a {
+    color: white;
+    text-decoration: none;
+    flex: 1;
+}
+
+.menu-item a:hover {
+    color: #e7b144;
+}
+
+.partners-section {
+    padding: 90px 6%;
+    background: #1b2129;
+}
+
+.partners-section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    /* المسافة بين العنوان والكروت */
+    font-size: 36px;
+    /* حجم أكبر علشان يبان كويس */
+    color: #fdfdfd;
+    /* اللون الأصفر */
+    font-weight: 700;
+    z-index: 10;
+    position: relative;
+    /* يضمن ظهور العنوان فوق الخلفية */
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    align-items: stretch;
+}
+
+.partner-card {
+    height: 360px;
+    background: linear-gradient(160deg, #222a34, #141920);
+    border-radius: 22px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    transition: transform 0.35s, box-shadow 0.35s;
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(231, 177, 68, 0.25);
+    text-align: center;
+}
+
+.partner-card:hover {
+    transform: rotateX(6deg) rotateY(-6deg) translateY(-8px);
+    box-shadow: 0 36px 70px rgba(0, 0, 0, 0.6);
+}
+
+.partner-logo {
+    width: 100%;
+    height: 180px;
+    background: #ffffff;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    transform: translateZ(40px);
+}
+
+.partner-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.partner-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(25px);
+}
+
+.partner-info h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+    color: #e7b144;
+}
+
+
+/*previous-partners*/
+
+.previous-partners-hero {
+    padding: 180px 8%;
+    color: #fff;
+    position: relative;
+    z-index: 1000;
+}
+
+.previous-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.previous-title-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+
+
+/* الكرت */
+
+.prev-card {
+    display: flex;
+    /* لازم flex */
+    align-items: center;
+    /* توسيط عمودي */
+    justify-content: center;
+    /* توسيط أفقي */
+    background: transparent;
+    border-radius: 16px;
+    padding: 20px;
+    width: calc(20% - 20px);
+    /* 5 كروت في الصف */
+    min-width: 180px;
+    border: none;
+    box-sizing: border-box;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.prev-card:hover {
+    transform: translateY(-5px);
+    box-shadow: none rgba(0, 0, 0, 0.4);
+}
+
+
+/* اللوجو */
+
+.prev-card img {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* FOOTER */
+
+.black-footer {
+    width: 98%;
+    margin-top: 20px;
+    padding: 20px 15px;
+    border-radius: 12px;
+    border-top: 5px solid #e7b144;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    border: 2px solid #e7b144;
+    background: #1b2129;
+    color: #fff;
+    position: relative;
+    z-index: 10;
+}
+
+
+/* الشعار على الشمال */
+
+.black-footer .footer-left img {
+    height: 50px;
+}
+
+
+/* السوشيال على اليمين تحت */
+
+.black-footer .footer-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.black-footer .hero-social a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    margin-left: 12px;
+}
+
+.black-footer .hero-social a:hover {
+    color: #e7b144;
+}

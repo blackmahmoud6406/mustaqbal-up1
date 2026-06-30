@@ -1,0 +1,522 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1b2129;
+    color: white;
+    font-family: system-ui, sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* الخلفية */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-color: #1b2129;
+    background-image: repeating-linear-gradient(45deg, rgba(231, 177, 68, 0.1) 0px, rgba(231, 177, 68, 0.1) 2px, rgba(45, 89, 156, 0.1) 2px, transparent 40px), repeating-linear-gradient(-45deg, rgba(231, 177, 68, 0.1) 0px, rgba(231, 177, 68, 0.1) 2px, rgba(45, 89, 156, 0.1) 2px, transparent 40px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* رفع المحتوى فوق الخلفية */
+
+header,
+.hero,
+.magazine,
+.black-footer {
+    position: relative;
+    z-index: 5;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Roboto', sans-serif;
+}
+
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 40px;
+    padding: 15px 40px;
+    border: 2px solid #e7b144;
+    border-radius: 12px;
+    background: #1b2129;
+}
+
+header img {
+    height: 50px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+}
+
+.main-nav a,
+.nav-dropdown span {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-dropdown input[type="checkbox"] {
+    display: none;
+    /* checkbox الخاص بالقائمة مخفي */
+}
+
+.dropdown-label {
+    color: white;
+    cursor: pointer;
+    margin-left: 10px;
+    display: inline-block;
+    padding: 10px 15px;
+}
+
+
+/* تكبير الصندوق نفسه للقائمة لتظهر واضحة للمستخدم */
+
+.dropdown-menu {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: #1b2129;
+    border: 2px solid #e7b144;
+    border-radius: 8px;
+    display: none;
+    flex-direction: column;
+    min-width: 125px;
+    /* أكبر عرض للقائمة */
+    padding: 5px;
+    /* مساحة داخلية أكبر */
+    z-index: 10;
+}
+
+
+/* عرض القائمة عند الضغط على Services */
+
+#services-toggle:checked+.dropdown-label+.dropdown-menu {
+    display: flex;
+}
+
+
+/* تصميم كل عنصر في القائمة مع checkbox */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    /* أكبر شويه من قبل */
+    cursor: pointer;
+}
+
+
+/* الدائرة الصغيرة الحجم متوسط */
+
+.menu-check {
+    width: 10px;
+    /* حجم صغير متوسط */
+    height: 10px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin-right: 8px;
+    accent-color: white;
+}
+
+
+/* الرابط */
+
+.menu-item a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    /* حجم مناسب */
+    flex: 1;
+}
+
+.menu-item a:hover {
+    color: #e7b144;
+}
+
+
+/* تصميم كل عنصر في القائمة مع checkbox */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    /* padding متوسط */
+    cursor: pointer;
+}
+
+
+/* الدائرة الصغيرة الحجم متوسط */
+
+.menu-check {
+    width: 10px;
+    /* حجم صغير متوسط */
+    height: 10px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin-right: 8px;
+    accent-color: white;
+}
+
+
+/* الرابط */
+
+.menu-item a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    /* حجم مناسب */
+    flex: 1;
+}
+
+.menu-item a:hover {
+    color: #e7b144;
+}
+
+
+/* تصميم كل عنصر في القائمة مع checkbox */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    /* أصغر padding */
+    cursor: pointer;
+}
+
+
+/* الدائرة الصغيرة الحجم متوسط */
+
+.menu-check {
+    width: 10px;
+    /* حجم صغير متوسط */
+    height: 10px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin-right: 8px;
+    accent-color: white;
+}
+
+
+/* الرابط */
+
+.menu-item a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    /* أصغر شوية */
+    flex: 1;
+}
+
+.menu-item a:hover {
+    color: #e7b144;
+}
+
+
+/* تصميم كل عنصر في القائمة مع checkbox */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+
+/* الدائرة الصغيرة */
+
+.menu-check {
+    width: 12px;
+    height: 12px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin-right: 10px;
+    accent-color: white;
+}
+
+
+/* الرابط */
+
+.menu-item a {
+    color: white;
+    text-decoration: none;
+    flex: 1;
+}
+
+.menu-item a:hover {
+    color: #e7b144;
+}
+
+
+/* HERO */
+
+.hero {
+    height: 72vh;
+    margin: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 15px;
+}
+
+.hero-logo {
+    position: relative;
+}
+
+.hero-logo img {
+    height: 250px;
+    animation: logoMove 3s ease-in-out infinite alternate;
+    border: none;
+    /* إزالة أي حدود أو دايرة كانت حول اللوغو */
+}
+
+@keyframes logoMove {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(15px);
+    }
+}
+
+.hero-text {
+    max-width: 600px;
+    padding: 30px;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    font-size: 18px;
+}
+
+.hero-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.hero-social a {
+    width: 40px;
+    height: 40px;
+    background: #333;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+
+/* HERO BOX */
+
+.hero-box {
+    margin-top: 20px;
+    padding: 15px 20px;
+    background: rgba(231, 177, 68, 0.2);
+    border: 2px solid #e7b144;
+    border-radius: 12px;
+    display: inline-block;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(231, 177, 68, 0.5);
+}
+
+.hero-box p {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: rgb(255, 255, 255);
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #e7b144;
+    color: #1b2129;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.hero-button:hover {
+    background: #c69b3d;
+    transform: scale(1.05);
+}
+
+
+/* MAGAZINE */
+
+.magazine {
+    margin: 60px auto;
+    max-width: 1300px;
+    position: relative;
+    z-index: 5;
+}
+
+.magazine h2 {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+
+/* Hover & blur effect */
+
+.magazine-track.hover-blur {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.mag-card {
+    width: 350px;
+    min-height: 480px;
+    background: #222;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-left: -60px;
+    position: relative;
+    box-shadow: 0 0 15px rgba(231, 177, 68, 0.2);
+    cursor: pointer;
+    transition: transform 0.5s ease, filter 0.5s ease, box-shadow 0.5s ease, z-index 0.5s;
+    filter: blur(4px);
+    border: 2px solid #e7b144;
+}
+
+.mag-card:first-child {
+    margin-left: 0;
+    filter: blur(0);
+    z-index: 4;
+}
+
+.magazine-track.hover-blur:hover .mag-card {
+    filter: blur(4px);
+    z-index: 1;
+}
+
+.magazine-track.hover-blur .mag-card:hover {
+    filter: blur(0);
+    transform: scale(1.07);
+    z-index: 5;
+    box-shadow: 0 0 50px rgba(231, 177, 68, 1), 0 0 100px rgba(231, 177, 68, 0.6);
+}
+
+.mag-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.mag-content {
+    padding: 20px;
+}
+
+.mag-content h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    color: white;
+}
+
+.mag-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: white;
+}
+
+
+/* FOOTER */
+
+.black-footer {
+    margin: 30px 40px;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #e7b144;
+    background: #1b2129;
+    position: relative;
+    z-index: 10;
+}
+
+.black-footer img {
+    height: 50px;
+}
+
+
+/* CAROUSEL LAST EVENTS & COURSES */
+
+.carousel-section {
+    margin: 40px auto;
+    max-width: 1300px;
+    text-align: center;
+    perspective: 1000px;
+}
+
+.carousel-section h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.carousel-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    transform-style: preserve-3d;
+    animation: scrollCarousel 60s linear infinite;
+}
+
+@keyframes scrollCarousel {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.carousel-track a img {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.carousel-track a img:hover {
+    transform: scale(1.1);
+}
